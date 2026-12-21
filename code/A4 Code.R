@@ -199,7 +199,8 @@ dot_panel <- function(name) {
   ggplot(d, aes(y = label)) +
     geom_vline(xintercept = province_value, linetype = "dashed", colour = "grey50") +
     geom_segment(aes(x = low, xend = high, yend = label, colour = is_focus), linewidth = 0.7) +
-    geom_point(aes(x = share, shape = sample, colour = is_focus), size = 2.2, fill = "white") +
+    geom_point(aes(x = share, shape = sample, colour = is_focus), size = 2.2, fill = "white",
+               show.legend = TRUE) +
     scale_colour_manual(values = c("FALSE" = "#2c7fb8", "TRUE" = "#d7301f"), guide = "none") +
     scale_shape_manual(values = c("50 or more households" = 16, "Fewer than 50 households" = 21),
                        limits = c("50 or more households", "Fewer than 50 households"), name = NULL) +
